@@ -20,3 +20,38 @@ class MyNativeClass:
 	static func testMod():
 		return 9999
 
+	static func testIfWithSideEffects():
+		var value = 0
+
+		if (value == 0):
+			while (value < 3):
+				value++
+		if (value == 3):
+			value += 0
+			value += 1
+			value += 2
+		if (value > 0):
+			value = 10
+		else:
+			value = 20
+
+		return value
+
+	static func testContinue():
+		var value = 0
+		var _g = 0
+
+		while (_g < 3):
+			var i = _g++
+			if (i == 1):
+				value = 99
+				continue
+			value++
+
+		return value
+
+	static func testPureRemoved():
+		var value = 1
+
+		return value
+

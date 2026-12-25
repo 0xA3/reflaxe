@@ -204,18 +204,18 @@ private class OptimizerTexpr {
 			}
 			case TArray(_), TEnumParameter(_), TEnumIndex(_),
 				TCast(_, null), TBinop(_, _, _), TUnop(_, _, _),
-				TParenthesis(_), TMeta(_), TWhile(_),
+				TParenthesis(_), TMeta(_), TWhile(_), TFor(_, _, _),
 				TField(_, _), TIf(_), TTry(_),
 				TSwitch(_), TArrayDecl(_), TBlock(_),
 				TObjectDecl(_), TVar(_):
 			{
-				var isPure = true;
+				var hasEffects = false;
 				TypedExprTools.iter(expr, function(subExpr) {
 					if(hasSideEffects(subExpr)) {
-						isPure = false;
+						hasEffects = true;
 					}
 				});
-				return isPure;
+				return hasEffects;
 			}
 			case _: {
 				return false;
@@ -310,7 +310,7 @@ private class OptimizerTexpr {
 				return blockElement(acc, r.concat(tail));
 			}
 			case TContinue: {
-				return blockElement([], tail);
+				return blockElement([head].concat(acc), tail);
 			}
 			case _: {
 				return blockElement([head].concat(acc), tail);
