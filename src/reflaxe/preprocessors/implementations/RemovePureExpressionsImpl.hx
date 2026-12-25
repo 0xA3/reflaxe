@@ -298,16 +298,11 @@ private class OptimizerTexpr {
 				if(e3 != null && !hasSideEffects(e2) && !hasSideEffects(e3)): {
 				return blockElement(acc, [e1].concat(tail));
 			}
-			case TBlock([e1]): {
-				return blockElement(acc, [e1].concat(tail));
-			}
 			case TBlock([]): {
 				return blockElement(acc, tail);
 			}
-			case TBlock(el1): {
-				final r: Array<TypedExpr> = OptimizerTexpr.blockElement([], el1);
-				r.reverse();
-				return blockElement(acc, r.concat(tail));
+			case TBlock(_): {
+				return blockElement([head].concat(acc), tail);
 			}
 			case TContinue: {
 				return blockElement([head].concat(acc), tail);

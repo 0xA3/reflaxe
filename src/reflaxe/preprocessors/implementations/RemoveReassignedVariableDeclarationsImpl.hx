@@ -73,6 +73,9 @@ class RemoveReassignedVariableDeclarationsImpl {
 					}
 				}
 				case TBlock(el): {
+					// Uses inside the block are also uses in this scope, so they
+					// disqualify outer variables from being moved into a later assignment.
+					removableVars = filterRemovableVars(expr, removableVars);
 					final copyExpr = expr.copy();
 					copyExpr.expr = TBlock(process(el));
 					result.push(copyExpr);
